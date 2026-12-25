@@ -2,11 +2,15 @@ from torchvision import models
 from torch import nn
 
 
-def get_model(model_name, num_classes, freeze_backbone=True):
+def get_model(model_name, num_classes, freeze_backbone=True, pretrained=True):
     if model_name == "resnet18":
-        model = models.resnet18(weights="IMAGENET1K_V1")
+        weights = "IMAGENET1K_V1" if pretrained else None
+        model = models.resnet18(weights=weights)
+
     elif model_name == "resnet34":
-        model = models.resnet34(weights="IMAGENET1K_V1")
+        weights = "IMAGENET1K_V1" if pretrained else None
+        model = models.resnet34(weights=weights)
+
     else:
         raise ValueError(f"Unsupported model name: {model_name}")
     

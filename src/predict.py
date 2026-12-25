@@ -65,7 +65,12 @@ def predict_image(image, model, device, class_names):
 
 # Function to load model for inference
 def load_model_for_inference(model_name, model_path, num_classes, device):
-    model = get_model(model_name, num_classes, freeze_backbone=False)
+    model = get_model(
+        model_name,
+        num_classes,
+        freeze_backbone=False,
+        pretrained=False
+    )
     model = load_model(model, model_path, device)
     model.to(device)
     model.eval()

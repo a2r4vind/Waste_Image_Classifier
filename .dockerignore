@@ -1,0 +1,39 @@
+# Git
+.git/
+.gitignore
+
+# Python environments
+.venv/
+venv/
+waste_classifier_venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/
+
+# Training dataset
+data/
+
+# Training outputs
+results/
+
+# Unnecessary model checkpoints
+models/exp1_*
+models/exp2_*
+models/exp3_*
+models/exp5_*
+
+# Local test images
+test_sample*
+plastics.jpg
+*:Zone.Identifier
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Existing environment dependencies
+requirements.txt

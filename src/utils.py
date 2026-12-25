@@ -2,6 +2,10 @@ import os
 import torch
 import matplotlib.pyplot as plt
 import numpy as np
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 
 # Utility functions for model saving
 def save_model(model, num_classes, path):
@@ -31,12 +35,8 @@ def load_model(model, path, device):
 
 # Utility function to get model path
 def get_model_path(exp_name):
-    # directory for models
-    model_dir = "/home/akki2404/CV_Project/Waste_Image_Classifier/models"
-    # Create the directory if it doesn't exist
-    os.makedirs(model_dir, exist_ok=True)
-    model_path = os.path.join(model_dir, f"{exp_name}.pth")
-    return model_path
+    model_dir = PROJECT_ROOT / "models"
+    return str(model_dir / f"{exp_name}.pth")
 
 # Utility function to show misclassified samples
 def show_misclassified(misclassified, result_dir, exp_name, class_names, num=12):
